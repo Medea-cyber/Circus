@@ -454,18 +454,14 @@ function renderButtons() {
     box.append(b('🧹 Сбросить отдых', () => { state.health = {}; renderRoutes(); }));
 }
 function renderLog() { $('#mj_log').text(state.log.join('\n')); }
+// Текущая модель — не в строке ввода (она и так узкая), а в пункте меню палочки и подсветкой в списке настроек
 function renderChip() {
-    let chip = $('#mj_chip');
-    if (!chip.length) {
-        const host = $('#leftSendForm, #send_form .flex-container').first();
-        if (!host.length) return;
-        chip = $('<span id="mj_chip" title="Жонглёр моделей: текущая модель (нажми — открыть настройки)"></span>').on('click', () => {
-            $('#extensions-settings-button .drawer-toggle, #extensions-settings-button').first().trigger('click');
-        });
-        host.append(chip);
-    }
+    $('#mj_chip').remove();
+    const item = $('#mj_menu_check span');
+    if (!item.length) return;
     const r = currentRoute();
-    chip.text(settings().enabled ? `🤹 ${r ? r.model.replace(/^gemini-/, '') : currentModel().replace(/^gemini-/, '')}${state.gen ? ' …' : ''}` : '');
+    const m = (r ? r.model : currentModel()).replace(/^gemini-/, '');
+    item.text(`🤹 Проверить модели прокси${settings().enabled && m ? ` (сейчас: ${m}${state.gen ? ' …' : ''})` : ''}`);
 }
 function bindSettings() {
     const s = settings();
